@@ -1,0 +1,213 @@
+#ifndef  __BSP_USART_H__
+#define  __BSP_USART_H__
+
+/**
+ * @brief USART1
+ */
+/* USART1 instance is used. (TX on PC.04, RX on PC.05)
+   (requires wiring USART1 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART1_INSTANCE				USART1
+#define BSP_USART1_CLK                  LL_RCC_USART1_CLKSOURCE_PCLK1
+#define BSP_USART1_CLK_ENABLE()			LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_USART1)
+#define BSP_USART1_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART1_CLKSOURCE_PCLK1)
+#define BSP_USART1_IRQn					USART1_IRQn
+#define BSP_USART1_IRQn_PRIO            (1)
+#define BSP_USART1_IRQHandler           USART1_IRQHandler
+
+#define BSP_USART1_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC)
+#define BSP_USART1_TX_PIN				LL_GPIO_PIN_4
+#define BSP_USART1_TX_GPIO_PORT         GPIOC
+#define BSP_USART1_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART1_TX_GPIO_PORT, BSP_USART1_TX_PIN, LL_GPIO_AF_1)
+#define BSP_USART1_RX_PIN               LL_GPIO_PIN_5
+#define BSP_USART1_RX_GPIO_PORT         GPIOC
+#define BSP_USART1_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART1_RX_GPIO_PORT, BSP_USART1_RX_PIN, LL_GPIO_AF_1)
+
+
+/**
+ * @brief USART2
+ */
+/* USART2 instance is used. (TX on PA.02, RX on PA.03)
+   (requires wiring USART2 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART2_INSTANCE				USART2
+#define BSP_USART2_CLK                  LL_RCC_USART2_CLKSOURCE_PCLK1
+#define BSP_USART2_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART2)
+#define BSP_USART2_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART2_CLKSOURCE_PCLK1)
+#define BSP_USART2_IRQn					USART2_LPUART2_IRQn
+#define BSP_USART2_IRQn_PRIO            (0)
+#define BSP_USART2_IRQHandler           USART2_LPUART2_IRQHandler
+
+#define BSP_USART2_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA)
+#define BSP_USART2_TX_PIN				LL_GPIO_PIN_2
+#define BSP_USART2_TX_GPIO_PORT         GPIOA
+#define BSP_USART2_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART2_TX_GPIO_PORT, BSP_USART2_TX_PIN, LL_GPIO_AF_1)
+#define BSP_USART2_RX_PIN               LL_GPIO_PIN_15
+#define BSP_USART2_RX_GPIO_PORT         GPIOA
+#define BSP_USART2_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_8_15(BSP_USART2_RX_GPIO_PORT, BSP_USART2_RX_PIN, LL_GPIO_AF_1)
+
+
+/**
+ * @brief USART3
+ */
+/* USART3 instance is used. (TX on PD.05, RX on PD.06)
+   (requires wiring USART3 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART3_INSTANCE				USART3
+#define BSP_USART3_CLK                  LL_RCC_USART3_CLKSOURCE_PCLK1
+#define BSP_USART3_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART3)
+#define BSP_USART3_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART3_CLKSOURCE_PCLK1)
+#define BSP_USART3_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART3_IRQn_PRIO            (1)
+#define BSP_USART3_IRQHandler           USART3_4_5_6_LPUART1_IRQHandler   
+
+#define BSP_USART3_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOD)
+#define BSP_USART3_TX_PIN				LL_GPIO_PIN_8
+#define BSP_USART3_TX_GPIO_PORT         GPIOD
+#define BSP_USART3_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART3_TX_GPIO_PORT, BSP_USART3_TX_PIN, LL_GPIO_AF_0)
+#define BSP_USART3_RX_PIN               LL_GPIO_PIN_9
+#define BSP_USART3_RX_GPIO_PORT         GPIOD
+#define BSP_USART3_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART3_RX_GPIO_PORT, BSP_USART3_RX_PIN, LL_GPIO_AF_0)
+
+/**
+ * @brief USART4
+ */
+/* USART4 instance is used. (TX on PA.0, RX on PA.01)
+   (requires wiring USART4 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART4_INSTANCE				USART4
+#define BSP_USART4_CLK                  0
+#define BSP_USART4_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART4)
+//#define BSP_USART4_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART3_CLKSOURCE_PCLK1)
+#define BSP_USART4_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART4_IRQn_PRIO            (1)
+#define BSP_USART4_IRQHandler           USART3_4_5_6_LPUART1_IRQHandler   
+
+#define BSP_USART4_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA)
+#define BSP_USART4_TX_PIN				LL_GPIO_PIN_0
+#define BSP_USART4_TX_GPIO_PORT         GPIOA
+#define BSP_USART4_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART4_TX_GPIO_PORT, BSP_USART4_TX_PIN, LL_GPIO_AF_4)
+#define BSP_USART4_RX_PIN               LL_GPIO_PIN_1
+#define BSP_USART4_RX_GPIO_PORT         GPIOA
+#define BSP_USART4_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART4_RX_GPIO_PORT, BSP_USART4_RX_PIN, LL_GPIO_AF_4)
+
+/**
+ * @brief USART5
+ */
+/* USART5 instance is used. (TX on PB.0, RX on PB.01)
+   (requires wiring USART5 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART5_INSTANCE				USART5
+#define BSP_USART5_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART5)
+#define BSP_USART5_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART5_IRQn_PRIO            (1)
+#define BSP_USART5_IRQHandler           USART3_4_5_6_LPUART1_IRQHandler   
+
+#define BSP_USART5_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOB)
+#define BSP_USART5_TX_PIN				LL_GPIO_PIN_0
+#define BSP_USART5_TX_GPIO_PORT         GPIOB
+#define BSP_USART5_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART5_TX_GPIO_PORT, BSP_USART5_TX_PIN, LL_GPIO_AF_8)
+#define BSP_USART5_RX_PIN               LL_GPIO_PIN_1
+#define BSP_USART5_RX_GPIO_PORT         GPIOB
+#define BSP_USART5_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART5_RX_GPIO_PORT, BSP_USART5_RX_PIN, LL_GPIO_AF_8)
+
+/**
+ * @brief USART6
+ */
+/* USART6 instance is used. (TX on PC.0, RX on PC.01)
+   (requires wiring USART6 TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART6_INSTANCE				USART6
+#define BSP_USART6_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART6)
+#define BSP_USART6_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART6_IRQn_PRIO            (1)
+#define BSP_USART6_IRQHandler           USART3_4_5_6_LPUART1_IRQHandler   
+
+#define BSP_USART6_GPIO_CLK_ENABLE()	LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC)
+#define BSP_USART6_TX_PIN				LL_GPIO_PIN_0
+#define BSP_USART6_TX_GPIO_PORT         GPIOC
+#define BSP_USART6_SET_TX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART6_TX_GPIO_PORT, BSP_USART6_TX_PIN, LL_GPIO_AF_4)
+#define BSP_USART6_RX_PIN               LL_GPIO_PIN_1
+#define BSP_USART6_RX_GPIO_PORT         GPIOC
+#define BSP_USART6_SET_RX_GPIO_AF()     LL_GPIO_SetAFPin_0_7(BSP_USART6_RX_GPIO_PORT, BSP_USART6_RX_PIN, LL_GPIO_AF_4)
+
+
+/**
+ * @brief USART_PC
+ */
+/* USART_PC instance is used. (TX on PC.04, RX on PC.05)
+   (requires wiring USART_PC TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART_PC_INSTANCE                   USART1
+#define BSP_USART_PC_CLK                        LL_RCC_USART1_CLKSOURCE_PCLK1
+#define BSP_USART_PC_CLK_ENABLE()			    LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_USART1)
+#define BSP_USART_PC_CLK_SOURCE()			    LL_RCC_SetUSARTClockSource(LL_RCC_USART1_CLKSOURCE_PCLK1)
+#define BSP_USART_PC_IRQn					    USART1_IRQn
+#define BSP_USART_PC_IRQn_PRIO                  (1)
+#define BSP_USART_PC_IRQHandler                 USART1_IRQHandler
+
+#define BSP_USART_PC_GPIO_CLK_ENABLE()	        LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOC)
+#define BSP_USART_PC_TX_PIN				        LL_GPIO_PIN_4
+#define BSP_USART_PC_TX_GPIO_PORT               GPIOC
+#define BSP_USART_PC_SET_TX_GPIO_AF()           LL_GPIO_SetAFPin_0_7(BSP_USART_PC_TX_GPIO_PORT, BSP_USART_PC_TX_PIN, LL_GPIO_AF_1)
+#define BSP_USART_PC_RX_PIN                     LL_GPIO_PIN_5
+#define BSP_USART_PC_RX_GPIO_PORT               GPIOC
+#define BSP_USART_PC_SET_RX_GPIO_AF()           LL_GPIO_SetAFPin_0_7(BSP_USART_PC_RX_GPIO_PORT, BSP_USART_PC_RX_PIN, LL_GPIO_AF_1)
+
+/**
+ * @brief USART_PRINTER
+ */
+/* USART_PRINTER instance is used. (TX on PD.05, RX on PD.06)
+   (requires wiring USART_PRINTER TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART_PRINTER_INSTANCE				USART3
+#define BSP_USART_PRINTER_CLK                   LL_RCC_USART3_CLKSOURCE_PCLK1
+#define BSP_USART_PRINTER_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART3)
+#define BSP_USART_PRINTER_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART3_CLKSOURCE_PCLK1)
+#define BSP_USART_PRINTER_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART_PRINTER_IRQn_PRIO             (1)
+#define BSP_USART_PRINTER_IRQHandler            USART3_4_5_6_LPUART1_IRQHandler
+
+#define BSP_USART_PRINTER_GPIO_CLK_ENABLE()	    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOD)
+#define BSP_USART_PRINTER_TX_PIN				LL_GPIO_PIN_8
+#define BSP_USART_PRINTER_TX_GPIO_PORT          GPIOD
+#define BSP_USART_PRINTER_SET_TX_GPIO_AF()      LL_GPIO_SetAFPin_0_7(BSP_USART_PRINTER_TX_GPIO_PORT, BSP_USART_PRINTER_TX_PIN, LL_GPIO_AF_0)
+#define BSP_USART_PRINTER_RX_PIN                LL_GPIO_PIN_9
+#define BSP_USART_PRINTER_RX_GPIO_PORT          GPIOD
+#define BSP_USART_PRINTER_SET_RX_GPIO_AF()      LL_GPIO_SetAFPin_0_7(BSP_USART_PRINTER_RX_GPIO_PORT, BSP_USART_PRINTER_RX_PIN, LL_GPIO_AF_0)
+
+/**
+ * @brief USART_PC_APP
+ */
+/* USART_PC_APP instance is used. (TX on PA.0, RX on PA.01)
+   (requires wiring USART_PC_APP TX/Rx Pins to USB to UART adapter) */
+#define BSP_USART_PC_APP_INSTANCE				USART4
+#define BSP_USART_PC_APP_CLK                    0
+#define BSP_USART_PC_APP_CLK_ENABLE()			LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_USART4)
+//#define BSP_USART_PC_APP_CLK_SOURCE()			LL_RCC_SetUSARTClockSource(LL_RCC_USART3_CLKSOURCE_PCLK1)
+#define BSP_USART_PC_APP_IRQn					USART3_4_5_6_LPUART1_IRQn
+#define BSP_USART_PC_APP_IRQn_PRIO              (1)
+#define BSP_USART_PC_APP_IRQHandler             USART3_4_5_6_LPUART1_IRQHandler
+
+#define BSP_USART_PC_APP_GPIO_CLK_ENABLE()	    LL_IOP_GRP1_EnableClock(LL_IOP_GRP1_PERIPH_GPIOA)
+#define BSP_USART_PC_APP_TX_PIN				    LL_GPIO_PIN_0
+#define BSP_USART_PC_APP_TX_GPIO_PORT           GPIOA
+#define BSP_USART_PC_APP_SET_TX_GPIO_AF()       LL_GPIO_SetAFPin_0_7(BSP_USART_PC_APP_TX_GPIO_PORT, BSP_USART_PC_APP_TX_PIN, LL_GPIO_AF_4)
+#define BSP_USART_PC_APP_RX_PIN                 LL_GPIO_PIN_1
+#define BSP_USART_PC_APP_RX_GPIO_PORT           GPIOA
+#define BSP_USART_PC_APP_SET_RX_GPIO_AF()       LL_GPIO_SetAFPin_0_7(BSP_USART_PC_APP_RX_GPIO_PORT, BSP_USART_PC_APP_RX_PIN, LL_GPIO_AF_4)
+
+
+void bsp_usart_pc_gpio_init(void);
+
+void bsp_usart_printer_gpio_init(void);
+
+void bsp_usart_pc_app_gpio_init(void);
+
+void bsp_usart1_gpio_init(void);
+
+void bsp_usart2_gpio_init(void);
+
+void bsp_usart3_gpio_init(void);
+
+void bsp_usart4_gpio_init(void);
+
+void bsp_usart5_gpio_init(void);
+
+void bsp_usart6_gpio_init(void);
+
+//void bsp_usart3_gpio_init(void);
+
+#endif  //__BSP_USART_H__
